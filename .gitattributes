@@ -1,0 +1,4 @@
+* text=auto
+# Keep shell scripts with LF endings, even when cloned on Windows,
+# otherwise the llama container fails with "/bin/sh^M: not found".
+*.sh text eol=lf
