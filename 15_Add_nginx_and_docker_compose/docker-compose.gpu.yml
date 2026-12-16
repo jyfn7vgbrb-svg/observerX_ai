@@ -1,0 +1,13 @@
+# NVIDIA GPU override. Requires the NVIDIA Container Toolkit on the host.
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+# Also set LLAMA_NGL=99 in .env to offload all layers to the GPU.
+services:
+  llama:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
